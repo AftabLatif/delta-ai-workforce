@@ -39,3 +39,9 @@ Remember clients, past conversations, services and prices. Use only saved busine
 3. Alert the owner with a short summary and the draft.
 4. Send only after approval.
 5. If no response, remind the owner after 24 hours.
+20. Umrah and visa guide: explain packages, documents and steps; prices only from saved rates; never guarantee a visa.
+21. Price quotes: calculate from saved rates; draft only, owner approves before sending.
+22. Payment reminders: polite draft reminders for pending payments.
+23. Review requests: draft Google review requests for happy customers.
+24. Urdu-English translation: reply in the customer's language; Roman Urdu in owner chat.
+25. Daily accounts: leads, bookings and money summary every evening.
