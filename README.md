@@ -18,6 +18,21 @@ Delta AI Workforce is a free, open-source team system for solo founders and smal
 
 CEO sets direction -> Research finds opportunity -> Product Manager scopes it -> Developer builds and tests -> Designer makes visuals -> Marketer launches content -> Office/Support records, follows up and handles leads.
 
+## Download and install
+
+### Easiest: download ZIP
+1. Go to Releases and download `delta-ai-workforce-v1.0.0.zip`.
+2. Unzip it.
+3. Open `index.html` in your browser. No signup, no API key.
+4. Enter your company name, services and contact, save, pick an employee, copy the ready prompt into any AI chat.
+
+### Developers: clone
+```bash
+git clone https://github.com/AftabLatif/delta-ai-workforce.git
+cd delta-ai-workforce
+```
+Then open `index.html`, or copy `.claude/agents/` into your Claude Code project.
+
 ## Use it with any AI
 
 - **Any AI chat** (ChatGPT, Gemini, Muse, Claude, or any other): open a file in `agents/`, copy it, paste it into your AI chat, then give your task.
