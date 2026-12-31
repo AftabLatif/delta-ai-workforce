@@ -60,4 +60,3 @@ Created by Muhammad Aftab Latif, SA Global Enterprises.
 
 - Roadmap: `ROADMAP.md`
 - Contributing: `CONTRIBUTING.md`
-- Examples: `examples/`
