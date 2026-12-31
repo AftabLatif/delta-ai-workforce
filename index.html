@@ -2,18 +2,62 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Delta AI Workforce — One Person, Seven AI Employees</title>
 <meta name="description" content="Free open-source 7-employee AI team system that runs on any AI. CEO, Research, Product, Developer, Designer, Marketer, Office and Support.">
-<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1220;color:#eef2ff}main{max-width:900px;margin:auto;padding:48px 20px}h1{font-size:42px;line-height:1.1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#141d33;border:1px solid #26365e;border-radius:16px;padding:18px}a{color:#7dd3fc}.muted{color:#b8c2dd}</style></head>
-<body><main><p class="muted">FREE & OPEN SOURCE</p><h1>Delta AI Workforce</h1>
-<p>One person. Seven AI employees. A professional team system that runs on any AI — ChatGPT, Gemini, Muse, Claude, or any other.</p>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1220;color:#eef2ff}main{max-width:980px;margin:auto;padding:36px 18px 56px}
+h1{font-size:42px;line-height:1.08;margin:8px 0}.muted{color:#b8c2dd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:20px 0}
+.card{background:#141d33;border:1px solid #26365e;border-radius:16px;padding:18px}.card h3{margin:0 0 8px}.score{color:#7dd3fc;font-weight:700}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #33477a;background:#0f1830;color:#eef2ff;margin:6px 0 12px}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#1e2b4d}
+a{color:#7dd3fc}.row{display:flex;gap:10px;flex-wrap:wrap}.badge{display:inline-block;background:#172554;color:#bfdbfe;border-radius:999px;padding:4px 10px;font-size:13px}
+</style></head><body><main>
+<p class="muted">FREE &amp; OPEN SOURCE · RUNS ON ANY AI</p>
+<h1>Delta AI Workforce</h1>
+<p>One person. Seven AI employees. You are the boss; the team gives drafts, research and ready work with proof.</p>
+<p><a href="https://github.com/AftabLatif/delta-ai-workforce">Get the free source code on GitHub</a></p>
+
+<section class="card"><h2>Company setup</h2>
+<label>Company name<input id="company" placeholder="Your company name"></label>
+<label>Services<textarea id="services" rows="3" placeholder="What do you sell?"></textarea></label>
+<label>Contact / WhatsApp<input id="contact" placeholder="Your contact"></label>
+<div class="row"><button onclick="saveSetup()">Save setup</button><button class="secondary" onclick="copyBrief()">Copy team brief for any AI</button></div>
+<p id="saved" class="muted"></p></section>
+
+<h2>Boss dashboard</h2>
 <div class="grid">
-<div class="card"><h3>1. CEO</h3><p>Strategy, goals, budget, risk.</p></div>
-<div class="card"><h3>2. Research Analyst</h3><p>Trends, competitors, verified opportunities.</p></div>
-<div class="card"><h3>3. Product Manager</h3><p>Scope, features, priority.</p></div>
-<div class="card"><h3>4. Developer</h3><p>Builds and tests before delivery.</p></div>
-<div class="card"><h3>5. Graphic Designer</h3><p>Professional, distinct designs.</p></div>
-<div class="card"><h3>6. Marketer</h3><p>Posts, launch, promotion.</p></div>
-<div class="card"><h3>7. Office & Support</h3><p>Email, follow-ups, leads, replies.</p></div>
-<div class="card"><h3>You are the boss</h3><p>AI gives drafts. Final decision is yours.</p></div>
-</div><p><a href="https://github.com/AftabLatif/delta-ai-workforce">Get the free source code on GitHub</a></p>
+<div class="card"><h3>Today's 4 priorities</h3><ol><li>Research opportunity</li><li>One content launch</li><li>Lead follow-ups</li><li>One quality-checked delivery</li></ol></div>
+<div class="card"><h3>Pending decisions</h3><p>Boss approval needed before anything external: posts, emails, offers, prices.</p></div>
+<div class="card"><h3>Proof rule</h3><p>Source for research. Live link for builds. Result for marketing. No proof, no done.</p></div>
+<div class="card"><h3>Safety</h3><p>No invented price, review, licence or guarantee. Private data never leaves.</p></div>
+</div>
+
+<h2>Seven employees</h2>
+<div class="grid" id="team"></div>
+
+<section class="card"><h2>Daily report generator</h2>
+<p class="muted">Pick an employee, write today's task, copy the ready prompt into ChatGPT, Gemini, Muse, Claude, or any AI.</p>
+<label>Employee<select id="role" style="width:100%;padding:12px;border-radius:10px;background:#0f1830;color:#eef2ff;border:1px solid #33477a"></select></label>
+<label>Today's task<textarea id="task" rows="3" placeholder="Example: Find 3 earning opportunities in my niche with verified sources"></textarea></label>
+<button onclick="copyPrompt()">Copy ready prompt</button>
+<p id="copied" class="muted"></p></section>
+
 <p class="muted">Created by Muhammad Aftab Latif, SA Global Enterprises. MIT licence.</p>
-</main></body></html>
+</main>
+<script>
+var roles=[
+["CEO","Strategy, goals, budget, risk, priorities. Kill weak ideas early."],
+["Research Analyst","Trends, competitors, opportunities with verified sources."],
+["Product Manager","Scope, features, priority, definition of done."],
+["Developer","Builds in small steps and tests before delivery."],
+["Graphic Designer","Professional, distinct, phone-clear designs."],
+["Marketer","Posts, launch plans, landing copy, performance review."],
+["Office & Support","Email, follow-ups, leads, customer replies."]
+];
+var team=document.getElementById('team'),sel=document.getElementById('role');
+roles.forEach(function(r,i){team.innerHTML+='<div class="card"><span class="badge">Employee '+(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="score">Quality gate: proof required</p></div>';sel.innerHTML+='<option>'+r[0]+'</option>';});
+['company','services','contact'].forEach(function(id){var v=localStorage.getItem('delta-'+id);if(v)document.getElementById(id).value=v;});
+function saveSetup(){['company','services','contact'].forEach(function(id){localStorage.setItem('delta-'+id,document.getElementById(id).value);});document.getElementById('saved').textContent='Setup saved on this device.';}
+function brief(){return 'Company: '+(document.getElementById('company').value||'Not set')+'\nServices: '+(document.getElementById('services').value||'Not set')+'\nContact: '+(document.getElementById('contact').value||'Not set');}
+function copyText(t,el){navigator.clipboard.writeText(t).then(function(){document.getElementById(el).textContent='Copied. Paste it into any AI.';});}
+function copyBrief(){copyText('You are part of Delta AI Workforce, a 7-employee AI team. The human owner is the boss and makes final decisions. Nothing external without owner approval. Verified information only; never invent price, review, licence or guarantee.\n\n'+brief(),'saved');}
+function copyPrompt(){var r=sel.value,t=document.getElementById('task').value||'Give today\u2019s professional work plan.';copyText('Act as the '+r+' in Delta AI Workforce.\n\n'+brief()+'\n\nTask: '+t+'\n\nRules: verified information with sources, proof for every claim, incomplete work carries reason and next step, drafts only, owner approval before anything external.','copied');}
+</script></body></html>
