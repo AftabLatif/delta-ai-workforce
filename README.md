@@ -55,3 +55,9 @@ Then open `index.html`, or copy `.claude/agents/` into your Claude Code project.
 MIT — free to use, copy, change and share. See `LICENSE`.
 
 Created by Muhammad Aftab Latif, SA Global Enterprises.
+
+## More
+
+- Roadmap: `ROADMAP.md`
+- Contributing: `CONTRIBUTING.md`
+- Examples: `examples/`
