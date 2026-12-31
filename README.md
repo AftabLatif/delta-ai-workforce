@@ -24,6 +24,7 @@ CEO sets direction -> Research finds opportunity -> Product Manager scopes it ->
 - **Claude Code**: copy the `.claude/agents/` folder into your project.
 - **Templates**: use `templates/` for daily reports, weekly reviews and quality checks.
 - **Setup**: read `docs/setup-guide.md`.
+- **Expert system**: read `docs/expert-system.md` for quality gates, KPI scoring, memory/learning, sales pipeline, risk checks and dashboard rules.
 
 ## Rules that keep it professional
 
